@@ -1,0 +1,32 @@
+<form action="{% url 'search' %}" method="GET">
+    <input type="search" name="s" placeholder="Поиск..." value="{{ search_query|default:'' }}">
+    <button type="submit">Найти</button>
+</form>
+
+{% for book in book_key %}
+    <p>{{ book.name_book }}</p>
+    <p>{{ book.description }}</p>
+    <p>Просмотры: {{ book.views }}</p>
+    <img src="{{ book.image.url }}" alt="" width="300" height="200">
+    <a href="{% url 'book_detail' book.id %}">Подробнее</a>
+{% empty %}
+    <p>Ничего не найдено.</p>
+{% endfor %}
+
+<div class="pagination">
+    <span class="step-links">
+        {% if book_key.has_previous %}
+            <a href="?page=1">&laquo; Первая</a>
+            <a href="?page={{ book_key.previous_page_number }}">Предыдущая</a>
+        {% endif %}
+
+        <span class="current">
+            Страница {{ book_key.number }} из {{ book_key.paginator.num_pages }}.
+        </span>
+
+        {% if book_key.has_next %}
+            <a href="?page={{ book_key.next_page_number }}">Следующая</a>
+            <a href="?page={{ book_key.paginator.num_pages }}">Последняя &raquo;</a>
+        {% endif %}
+    </span>
+</div>

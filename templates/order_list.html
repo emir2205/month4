@@ -1,0 +1,15 @@
+<h1>Список заказов</h1>
+{% for i in orders %}
+
+<p>{{ i.name_order }}</p>
+<p>{{ i.choices_book }}</p>
+<p>{{ i.status }}</p>
+<p>{{ i.created_at }}</p>
+
+<a href="/order_list/{{ i.id }}/">Изменить данные</a>
+<a href="/order_list/{{ i.id }}/delete/">Удалить заказ</a>
+
+<hr>
+<hr>
+<hr>
+{% endfor %}
